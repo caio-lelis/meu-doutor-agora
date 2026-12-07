@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Contrato · Meu Doutor Agora</title>
+<style>
+  :root { --navy:#0d2b3e; --teal:#0f8b7f; --mint:#e4f2ef; --ink:#1c2b33; --mute:#6b7a83; --line:#d9e2e6; --zebra:#f4f8f9; }
+  @page {
+    size: A4;
+    margin: 24mm 19mm 22mm 19mm;
+    @top-left-corner  { content: ""; border-top: 4mm solid #0f8b7f; }
+    @top-left         { content: ""; border-top: 4mm solid #0f8b7f; }
+    @top-center       { content: ""; border-top: 4mm solid #0f8b7f; }
+    @top-right        { content: ""; border-top: 4mm solid #0f8b7f; }
+    @top-right-corner { content: ""; border-top: 4mm solid #0f8b7f; }
+    @bottom-left  { content: "Contrato de Prestação de Serviços · Meu Doutor Agora"; font: 8pt "Segoe UI","Noto Sans",sans-serif; color:#6b7a83; border-top: .5pt solid #d9e2e6; vertical-align: top; padding-top: 3mm; }
+    @bottom-center { content: ""; border-top: .5pt solid #d9e2e6; }
+    @bottom-right { content: "Página " counter(page) " de " counter(pages); font: 8pt "Segoe UI","Noto Sans",sans-serif; color:#6b7a83; border-top: .5pt solid #d9e2e6; vertical-align: top; padding-top: 3mm; }
+  }
+  @page cover {
+    margin: 0;
+    @top-left-corner { content: none; border: 0 } @top-left { content: none; border: 0 } @top-center { content: none; border: 0 }
+    @top-right { content: none; border: 0 } @top-right-corner { content: none; border: 0 }
+    @bottom-left { content: none; border: 0 } @bottom-center { content: none; border: 0 } @bottom-right { content: none; border: 0 }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { margin:0; font-family:"Segoe UI","Noto Sans",sans-serif; font-size:10pt; line-height:1.5; color:var(--ink); }
+
+  /* Capa */
+  .cover { page: cover; width:210mm; height:297mm; background:var(--navy); color:#fff; position:relative; break-after:page; }
+  .cover::before { content:""; position:absolute; inset:0 auto 0 0; width:10mm; background:var(--teal); }
+  .cover .in { position:absolute; left:28mm; right:22mm; top:0; bottom:0; }
+  .cover .kicker { position:absolute; top:38mm; font-size:8.5pt; font-weight:700; letter-spacing:.06em; color:#6fd0c3; }
+  .cover h1 { position:absolute; top:92mm; margin:0; font-size:36pt; font-weight:700; line-height:1.1; }
+  .cover .sub { position:absolute; top:109mm; font-size:17pt; font-weight:300; color:#dbe6ea; }
+  .cover .rule { position:absolute; top:124mm; width:28mm; height:.9mm; background:var(--teal); }
+  .cover .lead { position:absolute; top:133mm; font-size:10.5pt; font-weight:300; color:#c7d5db; line-height:1.55; }
+  .cover .meta { position:absolute; bottom:44mm; left:0; right:0; display:grid; grid-template-columns:1.25fr 1.25fr 1fr; gap:6mm; }
+  .cover .meta b { display:block; font-size:7pt; letter-spacing:.06em; color:#6fd0c3; margin-bottom:1mm; }
+  .cover .meta span { font-size:10.5pt; }
+  .cover .conf { position:absolute; bottom:21mm; font-size:7.5pt; color:#8fa3ad; }
+
+  /* Miolo */
+  .label { font-size:7.5pt; font-weight:700; letter-spacing:.06em; color:var(--teal); text-transform:uppercase; margin:0 0 .5mm; }
+  h1.t { font-size:19pt; color:var(--navy); margin:0 0 3mm; line-height:1.2; }
+  h2 { font-size:12.5pt; color:var(--navy); margin:0 0 2mm; line-height:1.25; }
+  section.cl { margin-top:7mm; }
+  .head { break-after:avoid; break-inside:avoid; }
+  p { margin:0 0 2mm; text-align:justify; hyphens:auto; orphans:3; widows:3; }
+  p.c b.n { color:var(--navy); margin-right:1.2mm; }
+  ol.al { margin:0 0 2mm 9mm; padding:0; list-style:none; }
+  ol.al li { margin:0 0 1mm; text-align:justify; text-indent:-5mm; padding-left:5mm; }
+  ol.al li > b:first-child { color:var(--teal); display:inline-block; width:5mm; text-indent:0; }
+  table { width:100%; border-collapse:collapse; margin:2.5mm 0 3.5mm; font-size:9.2pt; }
+  tr { break-inside:avoid; }
+  table.keep { break-inside:avoid; }
+  th { background:var(--navy); color:#fff; text-align:left; font-weight:700; padding:2.2mm 3mm; }
+  td { padding:2.4mm 3mm; border-bottom:.5pt solid var(--line); vertical-align:top; }
+  tr:nth-child(even) td { background:var(--zebra); }
+  td.r, th.r { text-align:right; white-space:nowrap; }
+  tr.tot td { background:var(--mint); font-weight:700; }
+  .call { background:var(--mint); border-left:1.1mm solid var(--teal); padding:3.5mm 4.5mm; margin:3mm 0 4mm; break-inside:avoid; }
+  .call p:last-child { margin:0; }
+  .note { font-size:8pt; color:var(--mute); }
+  .ph { background:#fff3c4; border-bottom:.6pt solid #d9a400; padding:0 .8mm; white-space:nowrap; }
+  .sign { display:grid; grid-template-columns:1fr 1fr; gap:14mm 12mm; margin-top:14mm; break-inside:avoid; }
+  .sign div { border-top:.6pt solid var(--ink); padding-top:1.5mm; font-size:9pt; line-height:1.4; }
+  .sign small { color:var(--mute); }
+  .sign div.e { border:0; }
+  .pb { break-before:page; }
+  .inst { text-align:center; font-size:13pt; font-weight:700; color:var(--navy); line-height:1.35; margin:0 0 2mm; letter-spacing:.01em; }
+  .inst-rule { width:24mm; height:.8mm; background:var(--teal); margin:0 auto 6mm; }
+  .anx { margin-top:8mm; padding-top:3mm; border-top:.5pt solid var(--line); font-size:9pt; color:var(--mute); }
+</style>
+</head>
+<body>
+
+<div class="cover"><div class="in">
+  <div class="kicker">CONTRATO DE PRESTAÇÃO DE SERVIÇOS</div>
+  <h1>Meu Doutor Agora</h1>
+  <div class="sub">Plataforma própria de telemedicina</div>
+  <div class="rule"></div>
+  <div class="lead">Instrumento particular de prestação de serviços de desenvolvimento<br>e implantação de software sob encomenda.</div>
+  <div class="meta">
+    <div><b>CONTRATANTE</b><span>Meu Doutor Agora</span></div>
+    <div><b>CONTRATADA</b><span>Caio Lucas Lelis Borges<br>e Emerson Vitor</span></div>
+    <div><b>DATA</b><span>Dezembro de 2026</span></div>
+  </div>
+  <div class="conf">Minuta para revisão das partes · Documento confidencial</div>
+</div></div>
+
+<div class="inst">INSTRUMENTO PARTICULAR DE CONTRATO DE PRESTAÇÃO DE SERVIÇOS<br>DE DESENVOLVIMENTO E IMPLANTAÇÃO DE SOFTWARE</div>
+<div class="inst-rule"></div>
+<p>Pelo presente instrumento particular, as partes qualificadas na Cláusula 1ª celebram este Contrato de Prestação de Serviços de Desenvolvimento e Implantação de Software (“<b>Contrato</b>”), que se rege pelos arts. 593 a 609 do Código Civil, pelas Leis nº 9.609/1998, nº 9.610/1998 e nº 13.709/2018 e pelas cláusulas e condições a seguir.</p>
+
+<!-- 1 -->
+<section class="cl">
+<div class="head"><div class="label">Cláusula 1ª</div><h2>Identificação das partes</h2></div>
+<p class="c"><b class="n">1.1</b><b>CONTRATANTE:</b> <span class="ph">[RAZÃO SOCIAL]</span>, pessoa jurídica de direito privado, com nome fantasia <b>Meu Doutor Agora</b>, inscrita no CNPJ sob o nº <span class="ph">[CNPJ]</span>, com sede em <span class="ph">[ENDEREÇO COMPLETO, CEP]</span>, neste ato representada, na forma de seus atos constitutivos, por <span class="ph">[NOME COMPLETO DO REPRESENTANTE]</span>, <span class="ph">[CARGO]</span>, inscrito no CPF sob o nº <span class="ph">[CPF]</span>.</p>
+<p class="c"><b class="n">1.2</b><b>CONTRATADA:</b> em conjunto,</p>
+<ol class="al">
+  <li><b>a)</b><b>Caio Lucas Lelis Borges</b>, <span class="ph">[nacionalidade, estado civil, profissão]</span>, inscrito no CPF sob o nº <span class="ph">[CPF]</span>, residente e domiciliado em <span class="ph">[ENDEREÇO COMPLETO, CEP]</span>, endereço eletrônico <span class="ph">[E-MAIL]</span>; e</li>
+  <li><b>b)</b><b>Emerson Vitor</b> <span class="ph">[SOBRENOME, se houver]</span>, <span class="ph">[nacionalidade, estado civil, profissão]</span>, inscrito no CPF sob o nº <span class="ph">[CPF]</span>, residente e domiciliado em <span class="ph">[ENDEREÇO COMPLETO, CEP]</span>, endereço eletrônico <span class="ph">[E-MAIL]</span>.</li>
+</ol>
+<p class="c"><b class="n">1.3</b>Os profissionais qualificados no item 1.2 obrigam-se solidariamente perante a CONTRATANTE por todas as obrigações da CONTRATADA e são credores solidários dos valores devidos por força deste Contrato, de modo que o pagamento feito na forma do item 7.4 exonera a CONTRATANTE perante ambos.</p>
+<p class="c"><b class="n">1.4</b>CONTRATANTE e CONTRATADA são denominadas, em conjunto, “<b>Partes</b>” e, individualmente, “<b>Parte</b>”.</p>
+<p class="c"><b class="n">1.5</b>Cada Parte designa um representante para a gestão do Contrato (“<b>Gestor do Contrato</b>”), com poderes para receber comunicações, aprovar entregas e autorizar mudanças: pela CONTRATANTE, <span class="ph">[NOME E E-MAIL]</span>; pela CONTRATADA, <span class="ph">[NOME E E-MAIL]</span>. A substituição do Gestor do Contrato é comunicada por escrito à outra Parte.</p>
+</section>
+
+<!-- 2 -->
+<section class="cl">
+<div class="head"><div class="label">Cláusula 2ª</div><h2>Objeto do contrato</h2></div>
+<p class="c"><b class="n">2.1</b>O objeto deste Contrato é a prestação, pela CONTRATADA, dos serviços de levantamento de requisitos, design de interfaces, desenvolvimento, testes, publicação e implantação do <b>MVP (Fase 1) da plataforma web de telemedicina da CONTRATANTE</b> (“<b>Plataforma</b>”), bem como a garantia prevista na Cláusula 15ª.</p>
+<p class="c"><b class="n">2.2</b>A Plataforma destina-se a prover à CONTRATANTE um canal próprio de atendimento, no qual o paciente se cadastra, responde à anamnese, efetua o pagamento, é atendido por chat ou vídeo e recebe os seus documentos, e no qual a CONTRATANTE acompanha a operação por meio de painel de gestão.</p>
+<p class="c"><b class="n">2.3</b>Integra este Contrato, como <b>Anexo I</b>, a Proposta Comercial e Técnica datada de 1º de dezembro de 2026 (“<b>Proposta</b>”). Em caso de divergência entre os documentos, prevalecem as disposições deste Contrato, inclusive quanto ao preço e à forma de pagamento.</p>
+<p class="c"><b class="n">2.4</b>Para os fins deste Contrato, consideram-se:</p>
+<ol class="al">
+  <li><b>a)</b><b>Documento de Requisitos:</b> o documento que detalha telas, regras e fluxos da Plataforma, elaborado no primeiro mês e aprovado pela CONTRATANTE;</li>
+  <li><b>b)</b><b>Entrega:</b> cada uma das versões da Plataforma previstas no cronograma da Cláusula 8ª;</li>
+  <li><b>c)</b><b>Defeito:</b> o comportamento da Plataforma em desconformidade com o Documento de Requisitos;</li>
+  <li><b>d)</b><b>Aceite Final:</b> a aprovação, expressa ou tácita, da última Entrega, com a Plataforma em ambiente de produção;</li>
+  <li><b>e)</b><b>Serviços de Terceiros:</b> os serviços de infraestrutura e de apoio prestados por fornecedores externos, relacionados no item 7.8;</li>
+  <li><b>f)</b><b>Dia útil:</b> de segunda a sexta-feira, exceto feriados nacionais e os feriados do local da sede da CONTRATANTE.</li>
+</ol>
+</section>
+
+<!-- 3 -->
+<section class="cl">
+<div class="head"><div class="label">Cláusula 3ª</div><h2>Escopo</h2></div>
+<p class="c"><b class="n">3.1</b>A Plataforma consiste em aplicação web responsiva, projetada prioritariamente para dispositivos móveis, e compreende as seguintes funcionalidades:</p>
+<table>
+  <thead><tr><th style="width:24%">Área</th><th>Funcionalidades</th></tr></thead>
+  <tr><td><b>Paciente</b></td><td>Cadastro em duas etapas (dados e anamnese) · agendamento ou entrada na fila · pagamento pela Plataforma · teleconsulta por chat, com vídeo quando necessário · área do paciente com documentos, histórico e pagamentos · status da consulta e avaliação do atendimento.</td></tr>
+  <tr><td><b>Médico</b></td><td>Fila de pacientes com a anamnese organizada · teleconsulta por chat e vídeo · prontuário do paciente · emissão de documentos com assinatura digital · agenda.</td></tr>
+  <tr><td><b>Gestão (Admin)</b></td><td>Cadastro e gestão de médicos e pacientes · painel financeiro com consultas, receita e repasses · configurações · registro de atividades.</td></tr>
+  <tr><td><b>Pagamentos</b></td><td>Integração com um gateway de pagamento escolhido pela CONTRATANTE: Pix e cartão, confirmação automática e conciliação por consulta.</td></tr>
+  <tr><td><b>Comunicação</b></td><td>Notificações automáticas ao paciente e ao médico (confirmação, início da consulta, documento disponível).</td></tr>
+  <tr><td><b>Segurança e LGPD</b></td><td>Controle de acesso por perfil · consentimento e termos · criptografia dos dados em trânsito e em repouso · trilha de acesso ao prontuário · backups automáticos.</td></tr>
+  <tr><td><b>Entrada em operação</b></td><td>Ambiente de produção configurado · piloto com médicos da CONTRATANTE · treinamento · acompanhamento do lançamento.</td></tr>
+</table>
+<p class="c"><b class="n">3.2</b>O detalhamento das funcionalidades do item 3.1 consta do Documento de Requisitos, que, uma vez aprovado pela CONTRATANTE, passa a integrar este Contrato e a servir de referência para o aceite das Entregas.</p>
+<p class="c"><b class="n">3.3</b><b>Não integram o escopo deste Contrato:</b></p>
+<ol class="al">
+  <li><b>a)</b>os itens da Fase 2 descritos na Proposta, a saber: perfis Owner e Atendente completos, AI Command Center, distribuição automática de consultas, programa de indicação, pacotes, planos de assinatura e atendimento a empresas;</li>
+  <li><b>b)</b>aplicativos nativos publicados em lojas de aplicativos (iOS e Android);</li>
+  <li><b>c)</b>integrações com laboratórios, farmácias, operadoras ou convênios;</li>
+  <li><b>d)</b>migração de históricos de conversas do WhatsApp;</li>
+  <li><b>e)</b>produção de conteúdo, redação definitiva de documentos jurídicos, identidade visual e ações de marketing;</li>
+  <li><b>f)</b>qualquer funcionalidade não prevista no item 3.1 ou no Documento de Requisitos.</li>
+</ol>
+<p class="c"><b class="n">3.4</b>Os itens excluídos do escopo podem ser contratados na forma da Cláusula 10ª.</p>
+</section>
+
+<!-- 4 -->
+<section class="cl">
+<div class="head"><div class="label">Cláusula 4ª</div><h2>Modelo de licenciamento</h2></div>
+<p class="c"><b class="n">4.1</b>Este Contrato tem por modelo o <b>desenvolvimento de software sob encomenda, com cessão de direitos patrimoniais</b>. Quitado integralmente o preço da Cláusula 7ª, os direitos patrimoniais sobre a Plataforma são transferidos à CONTRATANTE, na forma da Cláusula 11ª. Não há cobrança de mensalidade de licença nem de valores por usuário.</p>
+<p class="c"><b class="n">4.2</b>Até a quitação integral do preço, a CONTRATADA concede à CONTRATANTE licença de uso da Plataforma, não exclusiva e intransferível, restrita à operação da atividade da própria CONTRATANTE, vedados a cessão, o sublicenciamento e a comercialização a terceiros.</p>
+<p class="c"><b class="n">4.3</b>Os componentes de software livre e os Serviços de Terceiros utilizados na Plataforma sujeitam-se às licenças e aos termos de uso dos respectivos titulares, que a CONTRATADA relaciona na documentação técnica.</p>
+</section>
+
+<!-- 5 -->
+<section class="cl">
+<div class="head"><div class="label">Cláusula 5ª</div><h2>Obrigações da Contratada</h2></div>
+<p class="c"><b class="n">5.1</b>São obrigações da CONTRATADA:</p>
+<ol class="al">
+  <li><b>a)</b>executar os serviços com diligência e boa técnica, em conformidade com o escopo e o cronograma;</li>
+  <li><b>b)</b>realizar reunião semanal de acompanhamento com a CONTRATANTE, com demonstração da evolução dos trabalhos;</li>
+  <li><b>c)</b>disponibilizar cada Entrega em ambiente no qual a CONTRATANTE possa testá-la e validá-la;</li>
+  <li><b>d)</b>manter o código-fonte em repositório com controle de versão, com acesso de leitura à CONTRATANTE sempre que solicitado;</li>
+  <li><b>e)</b>configurar o ambiente de produção nas contas de titularidade da CONTRATANTE e publicar a Plataforma;</li>
+  <li><b>f)</b>treinar a equipe da CONTRATANTE e acompanhar o lançamento;</li>
+  <li><b>g)</b>entregar a documentação técnica e operacional da Plataforma;</li>
+  <li><b>h)</b>corrigir os Defeitos apontados no aceite e no período de garantia;</li>
+  <li><b>i)</b>comunicar à CONTRATANTE, tão logo deles tenha conhecimento, os fatos que possam afetar prazo, custo ou segurança;</li>
+  <li><b>j)</b>cumprir as obrigações de confidencialidade, proteção de dados e segurança da informação previstas nas Cláusulas 12ª a 14ª.</li>
+</ol>
+<p class="c"><b class="n">5.2</b>A CONTRATADA presta os serviços com autonomia técnica e organização própria, sem subordinação, exclusividade, pessoalidade ou controle de jornada. Este Contrato não estabelece vínculo empregatício, societário ou associativo entre as Partes, nem entre uma Parte e os profissionais da outra.</p>
+<p class="c"><b class="n">5.3</b>A CONTRATADA pode subcontratar atividades específicas, permanecendo integralmente responsável pelo resultado e obrigando-se a exigir do subcontratado os mesmos deveres de confidencialidade e de proteção de dados aqui previstos.</p>
+</section>
+
+<!-- 6 -->
+<section class="cl">
+<div class="head"><div class="label">Cláusula 6ª</div><h2>Obrigações da Contratante</h2></div>
+<p class="c"><b class="n">6.1</b>São obrigações da CONTRATANTE:</p>
+<ol class="al">
+  <li><b>a)</b>pagar o preço nas datas e condições da Cláusula 7ª;</li>
+  <li><b>b)</b>manter Gestor do Contrato disponível para a reunião semanal e com poderes para aprovar Entregas;</li>
+  <li><b>c)</b>fornecer, em até 5 (cinco) dias úteis da solicitação, as informações, os acessos e os materiais necessários à execução, incluídos o PRD completo e os formulários e modelos de documentos atualmente utilizados;</li>
+  <li><b>d)</b>definir o gateway de pagamento e contratar, em seu nome e às suas expensas, os Serviços de Terceiros;</li>
+  <li><b>e)</b>validar as Entregas nos prazos da Cláusula 9ª;</li>
+  <li><b>f)</b>submeter os termos de uso, a política de privacidade e os termos de consentimento à sua assessoria jurídica;</li>
+  <li><b>g)</b>responder pela regularidade da sua atividade, incluídos o registro profissional dos médicos, a responsabilidade técnica e a observância das normas do Conselho Federal de Medicina;</li>
+  <li><b>h)</b>utilizar a Plataforma de acordo com a documentação e com a legislação aplicável.</li>
+</ol>
+<p class="c"><b class="n">6.2</b>O atraso da CONTRATANTE no cumprimento das obrigações das alíneas (b) a (e) do item 6.1 prorroga o cronograma por igual período, sem alteração das datas de vencimento do preço.</p>
+</section>
+
+<!-- 7 -->
+<section class="cl">
+<div class="head"><div class="label">Cláusula 7ª</div><h2>Valores e pagamentos</h2></div>
+<p class="c"><b class="n">7.1</b>Pela execução do objeto deste Contrato, a CONTRATANTE paga à CONTRATADA o preço certo e ajustado de <b>R$ 50.000,00 (cinquenta mil reais)</b>.</p>
+<p class="c"><b class="n">7.2</b>O preço é pago em <b>5 (cinco) parcelas mensais, iguais e sucessivas, de R$ 10.000,00 (dez mil reais)</b> cada, contadas da data de assinatura deste Contrato:</p>
+<table>
+  <thead><tr><th style="width:16%">Parcela</th><th>Vencimento</th><th class="r" style="width:22%">Valor</th></tr></thead>
+  <tr><td><b>1ª</b></td><td>Na data de assinatura do Contrato</td><td class="r">R$ 10.000,00</td></tr>
+  <tr><td><b>2ª</b></td><td>30 (trinta) dias após a assinatura</td><td class="r">R$ 10.000,00</td></tr>
+  <tr><td><b>3ª</b></td><td>60 (sessenta) dias após a assinatura</td><td class="r">R$ 10.000,00</td></tr>
+  <tr><td><b>4ª</b></td><td>90 (noventa) dias após a assinatura</td><td class="r">R$ 10.000,00</td></tr>
+  <tr><td><b>5ª</b></td><td>120 (cento e vinte) dias após a assinatura</td><td class="r">R$ 10.000,00</td></tr>
+  <tr class="tot"><td>Total</td><td></td><td class="r">R$ 50.000,00</td></tr>
+</table>
+<p class="c"><b class="n">7.3</b>As parcelas vencem nas datas do item 7.2 independentemente do estágio das Entregas, ressalvadas as hipóteses dos itens 8.4 e 20.5. O vencimento que recair em dia não útil fica prorrogado para o primeiro dia útil seguinte.</p>
+<p class="c"><b class="n">7.4</b>O pagamento é efetuado por Pix ou transferência bancária para a conta indicada pela CONTRATADA: <span class="ph" style="white-space:normal">[BANCO, AGÊNCIA, CONTA, CHAVE PIX E TITULAR]</span>. O comprovante de pagamento vale como recibo, e a CONTRATADA emite o documento fiscal correspondente a cada parcela.</p>
+<p class="c"><b class="n">7.5</b>Cada Parte responde pelos tributos de que seja contribuinte ou responsável nos termos da legislação. <span class="ph" style="white-space:normal">[DEFINIR: emissão de nota fiscal por pessoa jurídica ou recibo de pessoa física, com as retenções legais]</span></p>
+<p class="c"><b class="n">7.6</b>O atraso no pagamento de qualquer parcela sujeita a CONTRATANTE, independentemente de notificação, a multa moratória de 2% (dois por cento) sobre o valor em atraso, juros de mora de 1% (um por cento) ao mês, calculados <i>pro rata die</i>, e correção monetária pela variação do IPCA/IBGE.</p>
+<p class="c"><b class="n">7.7</b>O preço é fixo e irreajustável durante a execução do objeto. Os valores de serviços continuados que venham a ser contratados por aditivo são reajustados a cada 12 (doze) meses pela variação do IPCA/IBGE.</p>
+<p class="c"><b class="n">7.8</b><b>Os custos dos Serviços de Terceiros não estão incluídos no preço.</b> Esses serviços são contratados em nome da CONTRATANTE e pagos por ela diretamente aos fornecedores, e compreendem: hospedagem, banco de dados e backups; tarifas do gateway de pagamento; serviços de vídeo e de envio de notificações; registro de domínio; e assinatura digital e certificados dos médicos. A CONTRATADA apresenta a estimativa desses custos no primeiro mês, antes de qualquer contratação.</p>
+</section>
+
+<!-- 8 -->
+<section class="cl">
+<div class="head"><div class="label">Cláusula 8ª</div><h2>Prazos e cronograma</h2></div>
+<p class="c"><b class="n">8.1</b>O prazo de execução é de <b>3 (três) meses</b>, contados do início do projeto, que se dá com a assinatura deste Contrato e o pagamento da 1ª parcela. Os serviços são executados em três Entregas mensais:</p>
+<table>
+  <thead><tr><th style="width:14%">Entrega</th><th style="width:21%">Foco</th><th>Conteúdo</th></tr></thead>
+  <tr><td><b>Mês 1</b></td><td>Fundação</td><td>Levantamento detalhado e Documento de Requisitos · protótipo navegável das telas principais · arquitetura e ambiente · login, perfis de acesso, cadastro e anamnese do paciente em funcionamento no ambiente de testes.</td></tr>
+  <tr><td><b>Mês 2</b></td><td>Atendimento</td><td>Fila e agenda · teleconsulta por chat e vídeo · prontuário · emissão de documentos com assinatura digital · área do paciente · consulta completa simulada de ponta a ponta.</td></tr>
+  <tr><td><b>Mês 3</b></td><td>Pagamentos e lançamento</td><td>Pagamentos integrados · painel de gestão e financeiro · notificações · revisão de segurança e LGPD · piloto com médicos e pacientes reais · Plataforma em produção.</td></tr>
+</table>
+<p class="c"><b class="n">8.2</b><b>Implantação.</b> A Plataforma é publicada em ambiente de produção, nas contas de titularidade da CONTRATANTE, ao final do Mês 3, concluído o piloto. <b>Homologação.</b> Cada Entrega é validada pela CONTRATANTE na forma da Cláusula 9ª.</p>
+<p class="c"><b class="n">8.3</b>O cronograma é prorrogado, sem ônus ou penalidade para a CONTRATADA, pelo período correspondente a: (a) atraso da CONTRATANTE, na forma do item 6.2; (b) mudança de escopo aprovada na forma da Cláusula 10ª; (c) indisponibilidade ou alteração de Serviços de Terceiros; (d) suspensão dos serviços por inadimplemento, na forma do item 20.3; e (e) caso fortuito ou força maior.</p>
+<p class="c"><b class="n">8.4</b>Se a última Entrega atrasar por mais de 30 (trinta) dias por causa imputável exclusivamente à CONTRATADA, a CONTRATANTE pode suspender o pagamento das parcelas vincendas até a efetiva entrega, sem incidência dos encargos do item 7.6.</p>
+</section>
+
+<!-- 9 -->
+<section class="cl">
+<div class="head"><div class="label">Cláusula 9ª</div><h2>Critérios de aceite</h2></div>
+<p class="c"><b class="n">9.1</b>A cada Entrega, a CONTRATADA comunica a CONTRATANTE por escrito e disponibiliza a versão para validação. A CONTRATANTE dispõe de <b>5 (cinco) dias úteis</b> para aprovar a Entrega ou apontar, por escrito e de forma específica, os Defeitos identificados.</p>
+<p class="c"><b class="n">9.2</b>A Entrega é considerada aceita quando as funcionalidades nela previstas operam em conformidade com o Documento de Requisitos e não há Defeito de severidade crítica ou alta pendente, conforme a classificação da Cláusula 17ª.</p>
+<p class="c"><b class="n">9.3</b>Solicitações de funcionalidade nova ou de alteração do que já foi aprovado não constituem Defeito, não impedem o aceite e são tratadas na forma da Cláusula 10ª.</p>
+<p class="c"><b class="n">9.4</b>A CONTRATADA corrige os Defeitos apontados e reapresenta a Entrega. O prazo de validação de cada reapresentação é de 3 (três) dias úteis.</p>
+<p class="c"><b class="n">9.5</b>Considera-se <b>aceita tacitamente</b> a Entrega sobre a qual a CONTRATANTE não se manifestar no prazo, ou que for por ela utilizada em ambiente de produção com pacientes reais.</p>
+<p class="c"><b class="n">9.6</b>O Aceite Final caracteriza a conclusão dos serviços e marca o início do prazo de garantia.</p>
+</section>
+
+<!-- 10 -->
+<section class="cl">
+<div class="head"><div class="label">Cláusula 10ª</div><h2>Gestão de mudanças</h2></div>
+<p class="c"><b class="n">10.1</b>A inclusão, a exclusão ou a alteração de requisitos é solicitada por escrito. A CONTRATADA apresenta, em até 5 (cinco) dias úteis, a avaliação do impacto da mudança sobre o prazo e o preço.</p>
+<p class="c"><b class="n">10.2</b>A mudança somente é executada após a aprovação escrita da CONTRATANTE. A aprovação manifestada por e-mail entre os Gestores do Contrato é suficiente e passa a integrar este Contrato, dispensada a formalização de aditivo.</p>
+<p class="c"><b class="n">10.3</b>A CONTRATADA pode, a seu exclusivo critério, absorver sem custo os ajustes que não tenham impacto relevante de prazo ou de esforço. A absorção de um ajuste não constitui precedente nem obriga a absorver os seguintes.</p>
+<p class="c"><b class="n">10.4</b>As trocas de prioridade dentro do escopo, sem acréscimo de esforço, são ajustadas nas reuniões de acompanhamento e registradas por escrito.</p>
+</section>
+
+<!-- 11 -->
+<section class="cl">
+<div class="head"><div class="label">Cláusula 11ª</div><h2>Propriedade intelectual</h2></div>
+<p class="c"><b class="n">11.1</b>Com a quitação integral do preço, a CONTRATADA cede e transfere à CONTRATANTE, em caráter definitivo, irrevogável, exclusivo e sem limitação territorial, a totalidade dos direitos patrimoniais sobre os elementos desenvolvidos especificamente para a Plataforma, compreendidos o código-fonte, a estrutura do banco de dados, as interfaces, os layouts e a documentação, nos termos do art. 4º da Lei nº 9.609/1998 e da Lei nº 9.610/1998.</p>
+<p class="c"><b class="n">11.2</b>Em até 10 (dez) dias da quitação, a CONTRATADA transfere à CONTRATANTE a titularidade do repositório de código e lhe entrega a documentação e todas as credenciais de acesso.</p>
+<p class="c"><b class="n">11.3</b>Não se incluem na cessão, e permanecem de titularidade da CONTRATADA, as bibliotecas, os componentes, os modelos e as ferramentas de uso geral preexistentes ou desenvolvidos sem relação específica com o negócio da CONTRATANTE, bem como o conhecimento técnico e a experiência adquiridos. Sobre esses elementos, na medida em que incorporados à Plataforma, a CONTRATADA concede à CONTRATANTE licença de uso perpétua, gratuita e não exclusiva.</p>
+<p class="c"><b class="n">11.4</b>Os componentes de software livre e os de terceiros permanecem sujeitos às respectivas licenças.</p>
+<p class="c"><b class="n">11.5</b>São de titularidade exclusiva da CONTRATANTE, desde a origem, a marca Meu Doutor Agora, os conteúdos por ela fornecidos e todos os dados inseridos na Plataforma.</p>
+<p class="c"><b class="n">11.6</b>A CONTRATADA declara que os elementos por ela desenvolvidos são originais e não violam direitos de terceiros, e responde pelas reivindicações que contrariem esta declaração.</p>
+<p class="c"><b class="n">11.7</b>A CONTRATADA pode mencionar o projeto em seu portfólio profissional, sem divulgar dados, código-fonte ou informações confidenciais, salvo oposição escrita da CONTRATANTE.</p>
+</section>
+
+<!-- 12 -->
+<section class="cl">
+<div class="head"><div class="label">Cláusula 12ª</div><h2>Confidencialidade</h2></div>
+<p class="c"><b class="n">12.1</b>Cada Parte obriga-se a manter sob sigilo as informações comerciais, técnicas, financeiras e operacionais da outra Parte a que tiver acesso em razão deste Contrato, a utilizá-las exclusivamente para a sua execução e a não as revelar a terceiros sem autorização escrita.</p>
+<p class="c"><b class="n">12.2</b>Não se considera confidencial a informação que: (a) seja ou se torne pública sem violação deste Contrato; (b) já fosse licitamente conhecida pela Parte receptora; (c) seja recebida de terceiro não sujeito a dever de sigilo; ou (d) deva ser revelada por determinação legal ou judicial, hipótese em que a outra Parte é previamente comunicada, se a lei o permitir.</p>
+<p class="c"><b class="n">12.3</b>O dever de sigilo vigora durante este Contrato e por <b>5 (cinco) anos</b> após o seu término. Em relação a dados pessoais e a dados de saúde, vigora por prazo indeterminado.</p>
+<p class="c"><b class="n">12.4</b>A violação desta cláusula sujeita a Parte infratora à reparação integral das perdas e danos comprovados, sem prejuízo das demais medidas cabíveis.</p>
+</section>
+
+<!-- 13 -->
+<section class="cl">
+<div class="head"><div class="label">Cláusula 13ª</div><h2>Proteção de dados pessoais (LGPD)</h2></div>
+<p class="c"><b class="n">13.1</b>Para os fins da Lei nº 13.709/2018 (“<b>LGPD</b>”), a <b>CONTRATANTE é a controladora</b> dos dados pessoais de pacientes, médicos e colaboradores tratados na Plataforma, e a <b>CONTRATADA é a operadora</b>, que realiza o tratamento exclusivamente segundo as instruções lícitas da CONTRATANTE e para a execução deste Contrato.</p>
+<p class="c"><b class="n">13.2</b>As Partes reconhecem que a Plataforma trata <b>dados pessoais sensíveis relativos à saúde</b>. Compete à CONTRATANTE definir as bases legais do tratamento, obter os consentimentos necessários, atender às solicitações dos titulares e observar as normas de guarda de prontuário (Lei nº 13.787/2018) e de telemedicina (Resolução CFM nº 2.314/2022).</p>
+<p class="c"><b class="n">13.3</b>A CONTRATADA obriga-se a:</p>
+<ol class="al">
+  <li><b>a)</b>não utilizar os dados para finalidade própria nem os compartilhar com terceiros sem autorização da CONTRATANTE;</li>
+  <li><b>b)</b>utilizar dados fictícios ou anonimizados nos ambientes de desenvolvimento e de testes, e acessar dados reais somente quando necessário à implantação, ao suporte ou à correção de Defeitos;</li>
+  <li><b>c)</b>restringir o acesso aos dados aos profissionais que dele necessitem, sujeitos a dever de sigilo;</li>
+  <li><b>d)</b>auxiliar a CONTRATANTE no atendimento às solicitações dos titulares e da Autoridade Nacional de Proteção de Dados (“<b>ANPD</b>”);</li>
+  <li><b>e)</b>comunicar à CONTRATANTE, em até <b>48 (quarenta e oito) horas</b> da ciência, qualquer incidente de segurança que envolva dados pessoais, com as informações de que dispuser;</li>
+  <li><b>f)</b>ao término deste Contrato, devolver e eliminar os dados, na forma da Cláusula 21ª.</li>
+</ol>
+<p class="c"><b class="n">13.4</b>A CONTRATADA entrega os mecanismos técnicos de conformidade previstos no escopo e as minutas-base dos termos de uso, da política de privacidade e do termo de consentimento. A validação jurídica desses documentos é de responsabilidade da CONTRATANTE.</p>
+<p class="c"><b class="n">13.5</b>Os dados são armazenados em infraestrutura contratada em nome da CONTRATANTE, preferencialmente em data center situado no território nacional. O emprego de Serviço de Terceiro que implique tratamento de dados pessoais fora do Brasil depende de aprovação prévia da CONTRATANTE.</p>
+<p class="c"><b class="n">13.6</b>Cada Parte responde, na medida da sua participação, pelos danos que causar em razão do descumprimento da LGPD ou desta cláusula.</p>
+</section>
+
+<!-- 14 -->
+<section class="cl">
+<div class="head"><div class="label">Cláusula 14ª</div><h2>Segurança da informação</h2></div>
+<p class="c"><b class="n">14.1</b>A CONTRATADA desenvolve e implanta a Plataforma com, no mínimo, os seguintes controles:</p>
+<ol class="al">
+  <li><b>a)</b><b>Controle de acesso:</b> autenticação individual, perfis de permissão e acesso ao prontuário restrito ao médico responsável e ao paciente;</li>
+  <li><b>b)</b><b>Criptografia:</b> dados criptografados em trânsito (HTTPS/TLS) e em repouso, e senhas armazenadas por algoritmo de hash adequado;</li>
+  <li><b>c)</b><b>Trilha de auditoria:</b> registro de acessos e alterações do prontuário, com identificação do usuário, data e hora;</li>
+  <li><b>d)</b><b>Backups:</b> cópia automática, diária e criptografada do banco de dados e dos documentos, armazenada fora do servidor principal, com teste de restauração antes do lançamento;</li>
+  <li><b>e)</b><b>Gestão de credenciais:</b> segredos e chaves mantidos fora do código-fonte, com acesso restrito;</li>
+  <li><b>f)</b><b>Revisão de segurança</b> antes da entrada em produção.</li>
+</ol>
+<p class="c"><b class="n">14.2</b><b>Gestão de incidentes.</b> Identificado um incidente de segurança, a CONTRATADA adota as medidas de contenção, comunica a CONTRATANTE no prazo do item 13.3 (e), apura a causa e apresenta relatório com as providências adotadas. A comunicação à ANPD e aos titulares compete à CONTRATANTE, com o apoio da CONTRATADA.</p>
+<p class="c"><b class="n">14.3</b>Após a implantação, e na ausência de contrato de sustentação, compete à CONTRATANTE a operação do ambiente, compreendidas a aplicação de atualizações de segurança, a conferência dos backups, a gestão de usuários e senhas e a manutenção das contas junto aos fornecedores. A CONTRATADA entrega os procedimentos documentados e treina o responsável indicado pela CONTRATANTE.</p>
+<p class="c"><b class="n">14.4</b>A CONTRATADA não responde por incidente decorrente de credencial compartilhada ou comprometida no âmbito da CONTRATANTE, de alteração realizada por terceiros ou de falha dos fornecedores de infraestrutura.</p>
+</section>
+
+<!-- 15 -->
+<section class="cl">
+<div class="head"><div class="label">Cláusula 15ª</div><h2>Garantia</h2></div>
+<p class="c"><b class="n">15.1</b>A CONTRATADA garante o funcionamento da Plataforma em conformidade com o Documento de Requisitos pelo prazo de <b>90 (noventa) dias</b>, contados do Aceite Final, e obriga-se a corrigir, sem custo para a CONTRATANTE, os Defeitos comunicados nesse período.</p>
+<p class="c"><b class="n">15.2</b>A garantia não abrange: (a) funcionalidades novas ou alterações de requisitos; (b) Defeitos decorrentes de alteração do código-fonte ou do ambiente realizada pela CONTRATANTE ou por terceiros; (c) uso em desacordo com a documentação; (d) falha, indisponibilidade ou alteração de Serviços de Terceiros; e (e) problemas de infraestrutura alheios ao controle da CONTRATADA.</p>
+<p class="c"><b class="n">15.3</b>As correções em garantia observam os prazos da Cláusula 17ª. A correção de um Defeito não reinicia nem prorroga o prazo de garantia.</p>
+<p class="c"><b class="n">15.4</b>O disposto nesta cláusula não afasta as garantias asseguradas por lei.</p>
+</section>
+
+<!-- 16 -->
+<section class="cl">
+<div class="head"><div class="label">Cláusula 16ª</div><h2>Suporte e manutenção</h2></div>
+<p class="c"><b class="n">16.1</b><b>Serviços incluídos.</b> Estão compreendidos no preço o suporte à equipe da CONTRATANTE durante o projeto, o piloto e o lançamento, o treinamento e a correção de Defeitos no período de garantia.</p>
+<p class="c"><b class="n">16.2</b><b>Atendimento.</b> O suporte é prestado pelo canal definido no início do projeto, em <b>dias úteis, das 9h às 18h</b> (horário de Brasília). Os Defeitos de severidade crítica podem ser comunicados a qualquer tempo e são tratados, fora desse horário, em regime de melhores esforços.</p>
+<p class="c"><b class="n">16.3</b><b>Serviços não incluídos.</b> Encerrada a garantia, o monitoramento, as correções, as atualizações e as melhorias dependem da contratação de serviço de sustentação. A Proposta indica, como referência, o valor mensal de R$ 4.500,00 (quatro mil e quinhentos reais), com monitoramento, correções e até 20 (vinte) horas de melhorias; as condições definitivas são fixadas em aditivo ou em contrato próprio.</p>
+<p class="c"><b class="n">16.4</b>Na ausência de contrato de sustentação, os atendimentos posteriores à garantia são orçados caso a caso.</p>
+</section>
+
+<!-- 17 -->
+<section class="cl">
+<div class="head"><div class="label">Cláusula 17ª</div><h2>Níveis de serviço (SLA)</h2></div>
+<p class="c"><b class="n">17.1</b>Os níveis de serviço a seguir aplicam-se aos Defeitos comunicados durante o piloto, o lançamento e o período de garantia. Os prazos são contados em horas e dias úteis, a partir da comunicação pelo canal de suporte.</p>
+<table class="keep">
+  <thead><tr><th style="width:15%">Severidade</th><th>Caracterização</th><th style="width:17%">Primeira resposta</th><th style="width:21%">Solução ou contorno</th></tr></thead>
+  <tr><td><b>Crítica</b></td><td>Plataforma indisponível, impossibilidade de realizar consultas ou pagamentos, ou risco a dados.</td><td>Até 4 horas úteis</td><td>Até 1 dia útil</td></tr>
+  <tr><td><b>Alta</b></td><td>Funcionalidade principal com falha, sem alternativa razoável de uso.</td><td>Até 8 horas úteis</td><td>Até 3 dias úteis</td></tr>
+  <tr><td><b>Média</b></td><td>Falha com alternativa de uso ou que afeta parcela reduzida dos usuários.</td><td>Até 2 dias úteis</td><td>Até 7 dias úteis</td></tr>
+  <tr><td><b>Baixa</b></td><td>Ajuste visual, de texto ou de usabilidade, sem impacto na operação.</td><td>Até 3 dias úteis</td><td>Até 15 dias úteis</td></tr>
+</table>
+<p class="c"><b class="n">17.2</b>A severidade é indicada por quem registra o chamado e confirmada pela CONTRATADA segundo os critérios da tabela.</p>
+<p class="c"><b class="n">17.3</b>Os prazos ficam suspensos enquanto a CONTRATADA aguardar informação ou acesso a ser fornecido pela CONTRATANTE, ou a resposta de fornecedor de Serviço de Terceiro.</p>
+<p class="c"><b class="n">17.4</b>A CONTRATADA não assegura percentual mínimo de disponibilidade da Plataforma, uma vez que a infraestrutura é provida por terceiros e contratada pela CONTRATANTE. Metas de disponibilidade e de desempenho podem ser estabelecidas em contrato de sustentação.</p>
+</section>
+
+<!-- 18 -->
+<section class="cl">
+<div class="head"><div class="label">Cláusula 18ª</div><h2>Responsabilidade civil</h2></div>
+<p class="c"><b class="n">18.1</b>Cada Parte responde pelos danos diretos que comprovadamente causar à outra em razão do descumprimento deste Contrato.</p>
+<p class="c"><b class="n">18.2</b>A responsabilidade total da CONTRATADA em razão deste Contrato fica limitada ao <b>valor efetivamente pago pela CONTRATANTE</b> e não abrange lucros cessantes, perda de receita, perda de chance nem danos indiretos.</p>
+<p class="c"><b class="n">18.3</b>A limitação do item 18.2 não se aplica às hipóteses de dolo, de violação do dever de confidencialidade e de violação de direitos de propriedade intelectual de terceiros.</p>
+<p class="c"><b class="n">18.4</b>A Plataforma é ferramenta de apoio à atividade da CONTRATANTE. <b>O ato médico, o diagnóstico, a prescrição, o conteúdo do prontuário e a relação com o paciente são de responsabilidade exclusiva da CONTRATANTE e dos médicos que atuam por meio da Plataforma.</b> A CONTRATANTE obriga-se a manter a CONTRATADA indene de reclamações de pacientes e de terceiros relacionadas ao exercício da atividade médica.</p>
+<p class="c"><b class="n">18.5</b>A CONTRATADA não responde por falha, indisponibilidade ou alteração de preços ou de condições de Serviços de Terceiros, nem pelo bloqueio ou encerramento de contas da CONTRATANTE junto a esses fornecedores.</p>
+<p class="c"><b class="n">18.6</b>Nenhuma das Partes responde pelo descumprimento decorrente de caso fortuito ou de força maior, nos termos do art. 393 do Código Civil.</p>
+</section>
+
+<!-- 19 -->
+<section class="cl">
+<div class="head"><div class="label">Cláusula 19ª</div><h2>Vigência e renovação</h2></div>
+<p class="c"><b class="n">19.1</b>Este Contrato vigora da data de sua assinatura até o término do prazo de garantia ou a quitação integral do preço, o que ocorrer por último.</p>
+<p class="c"><b class="n">19.2</b>Por ter objeto determinado, este Contrato <b>não se renova automaticamente</b>. A Fase 2 e os serviços de sustentação são contratados por aditivo ou por contrato próprio.</p>
+<p class="c"><b class="n">19.3</b>Subsistem ao término deste Contrato as disposições relativas a propriedade intelectual, confidencialidade, proteção de dados pessoais, responsabilidade civil, portabilidade dos dados e resolução de conflitos.</p>
+</section>
+
+<!-- 20 -->
+<section class="cl">
+<div class="head"><div class="label">Cláusula 20ª</div><h2>Rescisão contratual</h2></div>
+<p class="c"><b class="n">20.1</b><b>Resilição.</b> Qualquer das Partes pode resilir este Contrato, sem necessidade de justificativa, mediante aviso escrito com antecedência mínima de <b>30 (trinta) dias</b>.</p>
+<p class="c"><b class="n">20.2</b><b>Resolução por inadimplemento.</b> A Parte prejudicada pode resolver este Contrato de imediato se a outra descumprir obrigação relevante e não sanar o descumprimento em 15 (quinze) dias da notificação, ou em caso de decretação de falência, deferimento de recuperação judicial ou insolvência da outra Parte.</p>
+<p class="c"><b class="n">20.3</b><b>Inadimplemento do preço.</b> O atraso superior a 10 (dez) dias no pagamento de qualquer parcela autoriza a CONTRATADA a suspender os serviços até a regularização. O atraso superior a 30 (trinta) dias autoriza a resolução na forma do item 20.2, dispensada nova notificação.</p>
+<p class="c"><b class="n">20.4</b><b>Apuração de haveres.</b> Extinto o Contrato antes do Aceite Final, apura-se o valor dos serviços executados à razão de 1/3 (um terço) do preço por mês de cronograma concluído, e proporcionalmente aos dias decorridos no mês em andamento. Se o valor apurado exceder o montante já pago, a CONTRATANTE paga a diferença em 10 (dez) dias; se for inferior, a CONTRATADA restitui a diferença no mesmo prazo.</p>
+<p class="c"><b class="n">20.5</b>Extinto o Contrato antes do Aceite Final, as parcelas vincendas deixam de ser exigíveis, ressalvados a apuração do item 20.4 e a multa do item 20.6. Ocorrido o Aceite Final, as parcelas vincendas permanecem devidas nas datas originais.</p>
+<p class="c"><b class="n">20.6</b><b>Multa.</b> A Parte que resilir o Contrato na forma do item 20.1, ou que der causa à sua resolução, paga à outra multa compensatória de <b>10% (dez por cento)</b> sobre a diferença entre o preço e o valor dos serviços executados, apurado na forma do item 20.4.</p>
+<p class="c"><b class="n">20.7</b>Concluída a apuração e quitados os valores devidos, a CONTRATADA entrega à CONTRATANTE o código-fonte e a documentação no estado em que se encontrarem, opera-se a cessão de direitos da Cláusula 11ª sobre esse material e aplica-se a Cláusula 21ª.</p>
+</section>
+
+<!-- 21 -->
+<section class="cl">
+<div class="head"><div class="label">Cláusula 21ª</div><h2>Portabilidade dos dados</h2></div>
+<p class="c"><b class="n">21.1</b>Os dados da Plataforma são de titularidade da CONTRATANTE e ficam armazenados em contas por ela contratadas, de modo que o seu acesso a eles é preservado durante a vigência deste Contrato e após o seu término.</p>
+<p class="c"><b class="n">21.2</b>No término deste Contrato, por qualquer motivo, a CONTRATADA, em até <b>15 (quinze) dias</b>:</p>
+<ol class="al">
+  <li><b>a)</b>entrega as credenciais de administração de todos os ambientes e serviços;</li>
+  <li><b>b)</b>fornece, se solicitada, exportação integral do banco de dados e dos arquivos em formato aberto e documentado, tal como SQL, CSV ou JSON;</li>
+  <li><b>c)</b>presta, por até 10 (dez) horas, o apoio necessário à transição para a equipe indicada pela CONTRATANTE.</li>
+</ol>
+<p class="c"><b class="n">21.3</b>Em até <b>30 (trinta) dias</b> do término, a CONTRATADA elimina as cópias de dados pessoais em seu poder e revoga os próprios acessos, confirmando-o por escrito, ressalvados os dados cuja guarda a lei lhe imponha.</p>
+<p class="c"><b class="n">21.4</b>O apoio à transição que exceder o limite da alínea (c) do item 21.2 é orçado e contratado à parte.</p>
+</section>
+
+<!-- 22 -->
+<section class="cl">
+<div class="head"><div class="label">Cláusula 22ª</div><h2>Resolução de conflitos</h2></div>
+<p class="c"><b class="n">22.1</b>As Partes envidarão esforços para solucionar amigavelmente qualquer controvérsia decorrente deste Contrato, por negociação direta entre os Gestores do Contrato, no prazo de 30 (trinta) dias da comunicação escrita da controvérsia.</p>
+<p class="c"><b class="n">22.2</b>Não alcançado o acordo, as Partes podem submeter a controvérsia à mediação, nos termos da Lei nº 13.140/2015, com custos divididos em partes iguais.</p>
+<p class="c"><b class="n">22.3</b>Fica eleito o foro da Comarca de <span class="ph">[CIDADE/UF]</span> para dirimir as controvérsias não solucionadas na forma dos itens anteriores, com renúncia a qualquer outro, por mais privilegiado que seja.</p>
+<p class="c"><b class="n">22.4</b>Este Contrato é regido e interpretado de acordo com as leis da República Federativa do Brasil.</p>
+</section>
+
+<!-- 23 -->
+<section class="cl">
+<div class="head"><div class="label">Cláusula 23ª</div><h2>Disposições gerais e assinaturas</h2></div>
+<p class="c"><b class="n">23.1</b><b>Acordo integral.</b> Este Contrato e o seu Anexo I constituem o acordo integral entre as Partes quanto ao seu objeto e substituem os entendimentos, propostas e negociações anteriores.</p>
+<p class="c"><b class="n">23.2</b><b>Alterações.</b> Este Contrato somente pode ser alterado por escrito, mediante aditivo assinado pelas Partes ou na forma do item 10.2.</p>
+<p class="c"><b class="n">23.3</b><b>Comunicações.</b> As comunicações entre as Partes são feitas por escrito, aos Gestores do Contrato, nos endereços eletrônicos indicados na Cláusula 1ª, e consideram-se recebidas no dia útil seguinte ao do envio.</p>
+<p class="c"><b class="n">23.4</b><b>Tolerância.</b> A tolerância de uma Parte quanto ao descumprimento de obrigação pela outra não constitui novação, renúncia de direito nem alteração deste Contrato.</p>
+<p class="c"><b class="n">23.5</b><b>Independência das cláusulas.</b> A invalidade ou a ineficácia de uma disposição não prejudica as demais, que permanecem em vigor.</p>
+<p class="c"><b class="n">23.6</b><b>Cessão.</b> Nenhuma das Partes pode ceder ou transferir este Contrato, no todo ou em parte, sem a concordância prévia e escrita da outra. Este Contrato obriga as Partes e os seus sucessores a qualquer título.</p>
+<p class="c"><b class="n">23.7</b><b>Integridade.</b> As Partes declaram conhecer e obrigam-se a cumprir a legislação de prevenção à corrupção, em especial a Lei nº 12.846/2013, abstendo-se de oferecer ou receber vantagem indevida em relação a este Contrato.</p>
+<p class="c"><b class="n">23.8</b><b>Assinatura eletrônica.</b> As Partes admitem a assinatura deste Contrato por meio eletrônico, nos termos da Medida Provisória nº 2.200-2/2001 e da Lei nº 14.063/2020, e reconhecem a sua eficácia de título executivo extrajudicial, nos termos do art. 784 do Código de Processo Civil.</p>
+<p>E, por estarem justas e contratadas, as Partes assinam este instrumento, em via eletrônica ou em 2 (duas) vias de igual teor e forma, na presença das testemunhas abaixo.</p>
+<p><span class="ph">[CIDADE/UF]</span>, <span class="ph">[DIA]</span> de <span class="ph">[MÊS]</span> de <span class="ph">[ANO]</span>.</p>
+<div class="sign">
+  <div><b>CONTRATANTE</b><br><span class="ph">[RAZÃO SOCIAL]</span><br><small><span class="ph">[Representante]</span> · CPF <span class="ph">[CPF]</span></small></div>
+  <div class="e"></div>
+  <div><b>CONTRATADA</b><br>Caio Lucas Lelis Borges<br><small>CPF <span class="ph">[CPF]</span></small></div>
+  <div><b>CONTRATADA</b><br>Emerson Vitor<br><small>CPF <span class="ph">[CPF]</span></small></div>
+  <div><b>Testemunha 1</b><br><small>Nome: <br>CPF: </small></div>
+  <div><b>Testemunha 2</b><br><small>Nome: <br>CPF: </small></div>
+</div>
+
+</section>
+
+</body>
+</html>
